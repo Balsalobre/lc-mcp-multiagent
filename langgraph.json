@@ -1,0 +1,9 @@
+{
+    "dependencies": [
+        "."
+    ],
+    "graphs": {
+        "mucp": "./src/orchestrator.ts:default"
+    },
+    "env": "./.env"
+}
