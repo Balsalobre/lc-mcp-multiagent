@@ -7,48 +7,48 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Bun](https://img.shields.io/badge/Bun-000000?style=for-the-badge&logo=bun&logoColor=white)
 
-**Sistema de agentes múltiples para búsqueda y reserva de propiedades en Airbnb**
+**A multi-agent system for searching and booking Airbnb properties, built with LangGraph and the Model Context Protocol (MCP)**
 
-[Arquitectura](#-arquitectura) •
-[Instalación](#-instalación) •
-[Uso](#-uso) •
-[Configuración](#️-configuración)
+[Architecture](#-architecture) •
+[Installation](#-installation) •
+[Usage](#-usage) •
+[Configuration](#%EF%B8%8F-configuration)
 
 </div>
 
 ---
 
-## ✨ Características
+## ✨ Features
 
-- 🤖 **Multi-agente**: Orquestador + agentes especializados
-- 🔌 **MCP Protocol**: Integración con servidores MCP externos
-- 🧠 **Memoria persistente**: Checkpointer para mantener contexto
-- 🎨 **LangGraph Studio**: UI visual para debugging y testing
-- ⚡ **Bun runtime**: Ejecución rápida con TypeScript nativo
+- 🤖 **Multi-agent design**: an orchestrator coordinating specialized sub-agents
+- 🔌 **MCP Protocol**: integration with external MCP servers via `@langchain/mcp-adapters`
+- 🧠 **Persistent memory**: checkpointer keeps conversation context across turns
+- 🎨 **LangGraph Studio**: visual UI for debugging and testing agent flows
+- ⚡ **Bun runtime**: fast execution with native TypeScript support
 
 ---
 
-## 🏗️ Arquitectura
+## 🏗️ Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                    🎯 Orchestrator Agent                     │
-│              (Coordinador de reservas de viajes)            │
+│              (Travel booking coordinator)                   │
 │                                                              │
-│   • Coordina el flujo de trabajo                            │
-│   • Verifica disponibilidad en calendario                   │
-│   • Delega búsquedas al sub-agente                          │
-│   • Memoria persistente con MemorySaver                     │
+│   • Coordinates the workflow                                 │
+│   • Checks calendar availability                             │
+│   • Delegates searches to the sub-agent                      │
+│   • Persistent memory with MemorySaver                       │
 └──────────────────────────┬──────────────────────────────────┘
                            │
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
 │                  🏠 Airbnb Search Agent                      │
-│                (Especialista en búsqueda)                   │
+│                (Search specialist)                          │
 │                                                              │
-│   • Busca propiedades por ubicación                         │
-│   • Filtra por fechas y número de huéspedes                 │
-│   • Devuelve detalles completos de las propiedades          │
+│   • Searches properties by location                          │
+│   • Filters by dates and number of guests                    │
+│   • Returns full property details                            │
 └──────────────────────────┬──────────────────────────────────┘
                            │
                            ▼
@@ -56,81 +56,81 @@
 │                     🔧 MCP Server                            │
 │              (@openbnb/mcp-server-airbnb)                   │
 │                                                              │
-│   Tools disponibles:                                        │
-│   • airbnb_search - Buscar propiedades                      │
-│   • airbnb_listing_details - Detalles de listado            │
+│   Available tools:                                           │
+│   • airbnb_search - Search properties                        │
+│   • airbnb_listing_details - Listing details                 │
 └─────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📁 Estructura del Proyecto
+## 📁 Project Structure
 
 ```
 lc-mcp-multiagent/
-├── 📄 langgraph.json        # Configuración de LangGraph
-├── 📄 package.json          # Dependencias y scripts
-├── 📄 .env                  # Variables de entorno
+├── 📄 langgraph.json        # LangGraph configuration
+├── 📄 package.json          # Dependencies and scripts
+├── 📄 .env                  # Environment variables
 └── 📁 src/
-    ├── 📄 orchestrator.ts   # Agente orquestador principal
+    ├── 📄 orchestrator.ts   # Main orchestrator agent
     └── 📁 utils/
-        ├── 📄 agent.ts      # Sub-agente de búsqueda Airbnb
-        └── 📄 mcp.ts        # Cliente MCP y configuración
+        ├── 📄 agent.ts      # Airbnb search sub-agent
+        └── 📄 mcp.ts        # MCP client and configuration
 ```
 
 ---
 
-## 🛠️ Stack Tecnológico
+## 🛠️ Tech Stack
 
-|                                    Tecnología                                    | Descripción                       |
-| :------------------------------------------------------------------------------: | --------------------------------- |
-|  ![LangChain](https://img.shields.io/badge/-LangChain-1C3C3C?style=flat-square)  | Framework de agentes y tools      |
-|  ![LangGraph](https://img.shields.io/badge/-LangGraph-FF6B6B?style=flat-square)  | Orquestación de flujos de agentes |
-|   ![MCP](https://img.shields.io/badge/-MCP_Adapters-4A90A4?style=flat-square)    | Integración con servidores MCP    |
-| ![OpenRouter](https://img.shields.io/badge/-OpenRouter-6366F1?style=flat-square) | API de modelos LLM                |
-|        ![Zod](https://img.shields.io/badge/-Zod-3E67B1?style=flat-square)        | Validación de esquemas            |
-|        ![Bun](https://img.shields.io/badge/-Bun-000000?style=flat-square)        | Runtime JavaScript ultrarrápido   |
+|                                    Technology                                    | Description                          |
+| :------------------------------------------------------------------------------: | ------------------------------------ |
+|  ![LangChain](https://img.shields.io/badge/-LangChain-1C3C3C?style=flat-square)  | Agent framework and tools            |
+|  ![LangGraph](https://img.shields.io/badge/-LangGraph-FF6B6B?style=flat-square)  | Agent workflow orchestration         |
+|   ![MCP](https://img.shields.io/badge/-MCP_Adapters-4A90A4?style=flat-square)    | Integration with MCP servers         |
+| ![OpenRouter](https://img.shields.io/badge/-OpenRouter-6366F1?style=flat-square) | LLM API provider                     |
+|        ![Zod](https://img.shields.io/badge/-Zod-3E67B1?style=flat-square)        | Schema validation                    |
+|        ![Bun](https://img.shields.io/badge/-Bun-000000?style=flat-square)        | Ultra-fast JavaScript runtime        |
 
 ---
 
-## 📦 Instalación
+## 📦 Installation
 
-### Prerrequisitos
+### Prerequisites
 
 - [Bun](https://bun.sh/) v1.0+
-- Cuenta en [OpenRouter](https://openrouter.ai/) para API key
+- An [OpenRouter](https://openrouter.ai/) account for the API key
 
-### Pasos
+### Steps
 
 ```bash
-# 1. Clonar el repositorio
-git clone https://github.com/tu-usuario/lc-mcp-multiagent.git
+# 1. Clone the repository
+git clone https://github.com/Balsalobre/lc-mcp-multiagent.git
 cd lc-mcp-multiagent
 
-# 2. Instalar dependencias
+# 2. Install dependencies
 bun install
 
-# 3. Configurar variables de entorno
+# 3. Set up environment variables
 cp .env.example .env
-# Edita .env y añade tu OPENROUTER_API_KEY
+# Edit .env and add your OPENROUTER_API_KEY
 ```
 
 ---
 
-## ⚙️ Configuración
+## ⚙️ Configuration
 
-### Variables de Entorno
+### Environment Variables
 
-Crea un archivo `.env` en la raíz del proyecto:
+Create a `.env` file in the project root:
 
 ```env
-# API Key de OpenRouter (requerida)
+# OpenRouter API key (required)
 OPENROUTER_API_KEY=sk-or-v1-xxxxxxxxxxxxxxxx
 ```
 
-### Configuración de LangGraph
+### LangGraph Configuration
 
-El archivo `langgraph.json` define los grafos disponibles:
+The `langgraph.json` file defines the available graphs:
 
 ```json
 {
@@ -144,86 +144,86 @@ El archivo `langgraph.json` define los grafos disponibles:
 
 ---
 
-## 🚀 Uso
+## 🚀 Usage
 
-### Iniciar con LangGraph Studio (Recomendado)
+### Start with LangGraph Studio (recommended)
 
 ```bash
 bun run start:cli
 ```
 
-Esto iniciará:
+This starts:
 
 - 🌐 **API Server**: `http://localhost:2024`
 - 🎨 **Studio UI**: `https://smith.langchain.com/studio?baseUrl=http://localhost:2024`
 
-> **💡 Tip**: LangGraph Studio te permite visualizar el flujo de agentes, debugging en tiempo real y probar conversaciones.
+> **💡 Tip**: LangGraph Studio lets you visualize the agent flow, debug in real time, and test conversations.
 
-### Scripts Disponibles
+### Available Scripts
 
-| Script        | Comando             | Descripción                                        |
+| Script        | Command             | Description                                        |
 | ------------- | ------------------- | -------------------------------------------------- |
-| **start:cli** | `bun run start:cli` | Inicia el servidor de desarrollo con LangGraph CLI |
+| **start:cli** | `bun run start:cli` | Starts the dev server with the LangGraph CLI       |
 
 ---
 
-## 🤖 Modelos LLM
+## 🤖 LLM Models
 
-El proyecto usa **OpenRouter** como proveedor de LLMs:
+The project uses **OpenRouter** as its LLM provider:
 
-| Parámetro       | Valor                                 |
+| Parameter       | Value                                 |
 | --------------- | ------------------------------------- |
-| **Modelo**      | `arcee-ai/trinity-large-preview:free` |
-| **Temperature** | `0.2` (comportamiento determinista)   |
+| **Model**       | `arcee-ai/trinity-large-preview:free` |
+| **Temperature** | `0.2` (deterministic behavior)        |
 | **Provider**    | OpenRouter                            |
 
-> **📝 Nota**: Puedes cambiar el modelo en `src/orchestrator.ts` y `src/utils/agent.ts`
+> **📝 Note**: you can change the model in `src/orchestrator.ts` and `src/utils/agent.ts`
 
 ---
 
-## 📋 Parámetros de Búsqueda
+## 📋 Search Parameters
 
-El agente de búsqueda de Airbnb acepta los siguientes parámetros:
+The Airbnb search agent accepts the following parameters:
 
-| Parámetro  |   Tipo   | Requerido | Descripción                    |
-| :--------: | :------: | :-------: | ------------------------------ |
-| `location` | `string` |    ✅     | Ciudad o ubicación de búsqueda |
-| `checkin`  | `string` |    ✅     | Fecha de entrada (DD-MM-YYYY)  |
-| `checkout` | `string` |    ✅     | Fecha de salida (DD-MM-YYYY)   |
-|  `adults`  | `number` |    ❌     | Número de adultos (default: 1) |
+| Parameter  |   Type   | Required | Description                      |
+| :--------: | :------: | :------: | -------------------------------- |
+| `location` | `string` |    ✅     | City or location to search in    |
+| `checkin`  | `string` |    ✅     | Check-in date (DD-MM-YYYY)       |
+| `checkout` | `string` |    ✅     | Check-out date (DD-MM-YYYY)      |
+|  `adults`  | `number` |    ❌     | Number of adults (default: 1)    |
 
-### Ejemplo de uso
+### Example
 
 ```typescript
-// El orquestador llamará automáticamente al sub-agente con:
+// The orchestrator will automatically call the sub-agent with:
 {
-  location: "Barcelona, España",
-  checkin: "15-03-2024",
-  checkout: "20-03-2024",
+  location: "Barcelona, Spain",
+  checkin: "15-03-2026",
+  checkout: "20-03-2026",
   adults: 2
 }
 ```
 
 ---
 
-## 🧪 Desarrollo
+## 🧪 Development
 
-### Estructura de Agentes
+### Agent Structure
 
 ```typescript
-// Orchestrator - Coordina el flujo
+// Orchestrator - coordinates the flow
 const orchestratorAgent = createAgent({
   model,
   systemPrompt: ORCHESTRATOR_PROMPT,
   tools: [callSubAgent],
-  checkpointer: new MemorySaver(), // Memoria persistente
+  checkpointer: new MemorySaver(), // Persistent memory
 })
 
-// Sub-agente - Búsqueda especializada
+// Sub-agent - specialized search
 const subAgent = createAgent({
   model,
   systemPrompt: AIRBNB_AGENT_PROMPT,
-  tools: airbnbTools, // Tools de MCP
+  tools: airbnbTools, // Tools from MCP
 })
 ```
 
@@ -231,19 +231,18 @@ const subAgent = createAgent({
 
 ## 🚧 Roadmap
 
-- [x] ~~Implementar orquestador principal~~
-- [x] ~~Integrar MCP server de Airbnb~~
-- [x] ~~Configurar LangGraph CLI~~
-- [x] ~~Añadir memoria persistente (checkpointer)~~
-- [ ] Añadir agente de disponibilidad de calendario
-- [ ] Implementar flujo completo de reserva
-- [ ] Añadir más filtros de búsqueda (precio, amenities)
-- [ ] Tests de integración
-- [ ] Deployment en producción
+- [x] Implement the main orchestrator
+- [x] Integrate the Airbnb MCP server
+- [x] Configure the LangGraph CLI
+- [x] Add persistent memory (checkpointer)
+- [ ] Add a calendar availability agent
+- [ ] Implement the full booking flow
+- [ ] Add more search filters (price, amenities)
+- [ ] Integration tests
 
 ---
 
-## 📚 Recursos
+## 📚 Resources
 
 - [📖 LangChain Documentation](https://js.langchain.com/)
 - [📖 LangGraph Documentation](https://langchain-ai.github.io/langgraphjs/)
@@ -252,14 +251,14 @@ const subAgent = createAgent({
 
 ---
 
-## 📄 Licencia
+## 📄 License
 
-MIT © 2024
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.
 
 ---
 
 <div align="center">
 
-**Hecho con ❤️ usando LangChain + LangGraph + MCP**
+**Made with ❤️ using LangChain + LangGraph + MCP**
 
 </div>
